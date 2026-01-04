@@ -1,0 +1,60 @@
+{% extends 'core/base.html' %}
+{% load humanize %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+<div class="card shadow mb-4">
+    <div class="card-header bg-success text-white">
+        <h4 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Revenue Summary</h4>
+    </div>
+    <div class="card-body text-center">
+        <h3 class="text-success">{{ total_revenue|intcomma }} đ</h3>
+        <p class="text-muted">Total revenue from completed stays</p>
+    </div>
+</div>
+
+<h4 class="mb-3">Completed Bookings</h4>
+<div class="card shadow">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Room</th>
+                        <th>Customer</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Hours</th>
+                        <th>Total (VND)</th>
+                        <th>Payment</th>
+                        <th>Invoice</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in completed %}
+                    <tr>
+                        <td>{{ b.room.number }}</td>
+                        <td>{{ b.customer.full_name }}</td>
+                        <td>{{ b.check_in_datetime|date:"m/d/Y H:i" }}</td>
+                        <td>{{ b.check_out_datetime|date:"m/d/Y H:i" }}</td>
+                        <td>{{ b.hours }}</td>
+                        <td>{{ b.total_price|intcomma }} đ</td>
+                        <td>{{ b.get_payment_method_display|default:"Not recorded" }}</td>
+                        <td>
+                            <a href="{% url 'invoice' b.id %}" class="btn btn-success btn-sm">
+                                <i class="fas fa-eye me-1"></i>View
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center py-4">No completed bookings yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

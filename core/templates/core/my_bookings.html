@@ -1,0 +1,60 @@
+{% extends 'core/base.html' %}
+{% load humanize %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-list me-2"></i>My Bookings</h2>
+    </div>
+</div>
+
+{% if bookings %}
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Room</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Hours</th>
+                <th>Total Price (VND)</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.room.number }} ({{ booking.room.type }})</td>
+                <td>{{ booking.check_in_datetime|date:"m/d/Y H:i" }}</td>
+                <td>{{ booking.check_out_datetime|date:"m/d/Y H:i" }}</td>
+                <td>{{ booking.hours }}</td>
+                <td>{{ booking.total_price|intcomma }} đ</td>
+                <td><span
+                        class="badge bg-{% if booking.status == 'booked' %}info{% elif booking.status == 'checked_in' %}warning{% elif booking.status == 'checked_out' %}success{% else %}secondary{% endif %}">
+                        {{ booking.get_status_display }}
+                    </span></td>
+                <td>
+                    {% if booking.status == 'booked' %}
+                    <a href="{% url 'cancel_booking' booking.id %}" class="btn btn-danger btn-sm"
+                        onclick="return confirm('Are you sure you want to cancel this booking?')">
+                        <i class="fas fa-times me-1"></i>Cancel
+                    </a>
+                    {% endif %}
+                    {% if booking.status == 'checked_out' %}
+                    <a href="{% url 'invoice' booking.id %}" class="btn btn-success btn-sm">
+                        <i class="fas fa-file-invoice-dollar me-1"></i>View Invoice
+                    </a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info"><i class="fas fa-info-circle me-2"></i>You have no bookings yet.</div>
+{% endif %}
+{% endblock %}

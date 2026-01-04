@@ -1,0 +1,142 @@
+{% extends 'core/base.html' %}
+{% load humanize %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row mb-5 align-items-center">
+    <div class="col-lg-8">
+        <h1 class="display-5 fw-bold"><i class="fas fa-bed me-3 text-primary"></i>
+            {% if user.is_staff %}All Rooms
+            {% elif user.is_authenticated %}Bookable Rooms
+            {% else %}Hotel Rooms{% endif %}
+        </h1>
+        <p class="lead text-muted">Total: {{ total_rooms }} | Available now: {{ available_count }}</p>
+    </div>
+    <div class="col-lg-4">
+        <input type="text" id="searchInput" class="form-control form-control-lg"
+            placeholder="Search by number or type...">
+    </div>
+</div>
+
+<div class="card mb-5">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0" id="roomTable">
+                <thead class="table-primary">
+                    <tr>
+                        <th class="ps-4">Room Number</th>
+                        <th>Type</th>
+                        <th>Price (VND/hour)</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for room in rooms %}
+                    <tr>
+                        <td class="ps-4 fw-medium">{{ room.number }}</td>
+                        <td>{{ room.type }}</td>
+                        <td>{{ room.price_per_hour|intcomma }} đ</td>
+                        <td><span
+                                class="badge bg-{% if room.status == 'available' %}success{% elif room.status == 'occupied' %}warning{% else %}secondary{% endif %} px-3 py-2">
+                                {{ room.get_status_display }}
+                            </span></td>
+                        <td class="text-end pe-4">
+                            {% if room.status != 'maintenance' %}
+                            <a href="{% url 'book_room' room.id %}" class="btn btn-primary btn-sm">
+                                <i class="fas fa-calendar-plus me-1"></i>Book
+                            </a>
+                            {% if room.status == 'occupied' %}
+                            <small class="d-block text-muted mt-1">Currently occupied – future slots available</small>
+                            {% endif %}
+                            {% else %}
+                            <span class="text-muted">Maintenance</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">No rooms found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% if bookings %}
+<div class="card">
+    <div class="card-header bg-dark text-white">
+        <h3 class="mb-0"><i class="fas fa-list me-3"></i>Active Bookings</h3>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0">
+                <thead class="table-secondary">
+                    <tr>
+                        <th class="ps-4">Room</th>
+                        <th>Customer</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Hours</th>
+                        <th>Total (VND)</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in bookings %}
+                    <tr>
+                        <td class="ps-4">{{ b.room.number }}</td>
+                        <td>{{ b.customer.full_name }}</td>
+                        <td>{{ b.check_in_datetime|date:"m/d/Y H:i" }}</td>
+                        <td>{{ b.check_out_datetime|date:"m/d/Y H:i" }}</td>
+                        <td>{{ b.hours }}</td>
+                        <td>{{ b.total_price|intcomma }} đ</td>
+                        <td>{{ b.get_status_display }}</td>
+                        <td class="text-end pe-4">
+                            {% if b.status == 'booked' %}
+                            {% if user.is_staff or b.customer.user == user %}
+                            <a href="{% url 'cancel_booking' b.id %}" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Cancel this booking?')">
+                                <i class="fas fa-times me-1"></i>Cancel
+                            </a>
+                            {% endif %}
+                            {% if user.is_staff %}
+                            <a href="{% url 'check_in' b.id %}" class="btn btn-info btn-sm">
+                                <i class="fas fa-key me-1"></i>Check In
+                            </a>
+                            {% endif %}
+                            {% endif %}
+                            {% if b.status == 'checked_in' and user.is_staff %}
+                            <a href="{% url 'check_out' b.id %}" class="btn btn-warning btn-sm">
+                                <i class="fas fa-sign-out-alt me-1"></i>Check Out
+                            </a>
+                            {% endif %}
+                            {% if b.status == 'checked_out' %}
+                            <a href="{% url 'invoice' b.id %}" class="btn btn-success btn-sm">
+                                <i class="fas fa-file-invoice-dollar me-1"></i>Invoice
+                            </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<script>
+    document.getElementById('searchInput').addEventListener('keyup', function () {
+        let filter = this.value.toLowerCase();
+        let rows = document.querySelectorAll('#roomTable tbody tr');
+        rows.forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(filter) ? '' : 'none';
+        });
+    });
+</script>
+{% endblock %}

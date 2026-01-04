@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .content {
+            background: #f9f9f9;
+            padding: 30px;
+            border: 1px solid #ddd;
+        }
+
+        .checkin-badge {
+            background: #3b82f6;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #3b82f6;
+            border-radius: 5px;
+        }
+
+        .info-row {
+            margin: 10px 0;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .welcome-box {
+            background: #eff6ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .footer {
+            background: #333;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏨 {{ hotel_name }}</h1>
+        </div>
+
+        <div class="content">
+            <div class="checkin-badge">🔑 Check-in Confirmed</div>
+
+            <h2>Welcome, {{ customer_name }}! 🎉</h2>
+
+            <div class="welcome-box">
+                <h3 style="color: #3b82f6; margin-top: 0;">You've successfully checked in!</h3>
+                <p style="margin: 10px 0;">Enjoy your stay at {{ hotel_name }}</p>
+            </div>
+
+            <div class="info-box">
+                <h3 style="margin-top: 0; color: #3b82f6;">Your Stay Details</h3>
+
+                <div class="info-row">
+                    <span class="label">Booking ID:</span> #{{ booking.id }}
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Room Number:</span> {{ room_number }}
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Check-in Time:</span> {{ check_in_time|date:"F d, Y - h:i A" }}
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Expected Check-out:</span> {{ expected_checkout|date:"F d, Y - h:i A" }}
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Status:</span>
+                    <span style="color: #3b82f6; font-weight: bold;">Checked In</span>
+                </div>
+            </div>
+
+            <p><strong>During Your Stay:</strong></p>
+            <ul>
+                <li>WiFi password: Contact front desk</li>
+                <li>Room service: Available 24/7</li>
+                <li>Breakfast: 7:00 AM - 10:00 AM</li>
+                <li>Check-out time: As per your booking</li>
+            </ul>
+
+            <p><strong>Need Assistance?</strong></p>
+            <p>Our staff is available 24/7 to help with anything you need. Call the front desk or reach us at {{
+                hotel_phone }}.</p>
+
+            <p>We hope you have a wonderful stay!</p>
+
+            <p>Best regards,<br><strong>{{ hotel_name }} Team</strong></p>
+        </div>
+
+        <div class="footer">
+            <p>{{ hotel_address }}</p>
+            <p>Phone: {{ hotel_phone }} | Email: <a href="mailto:{{ hotel_email }}">{{ hotel_email }}</a></p>
+            <p style="margin-top: 15px; font-size: 12px; color: #999;">
+                This is an automated message. Please do not reply to this email.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

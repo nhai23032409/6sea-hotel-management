@@ -1,0 +1,55 @@
+{% extends 'core/base.html' %}
+{% load humanize %}
+
+{% block title %}Check Out - Room {{ booking.room.number }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0"><i class="fas fa-sign-out-alt me-2"></i>Check Out Room {{ booking.room.number }}</h4>
+            </div>
+            <div class="card-body">
+                <h5>Booking Summary</h5>
+                <p><strong>Customer:</strong> {{ booking.customer.full_name }}</p>
+                <p><strong>Phone:</strong> {{ booking.customer.phone }}</p>
+
+                <hr>
+                <h6>Planned</h6>
+                <p><strong>Planned Check-in:</strong> {{ booking.planned_check_in_datetime|date:"m/d/Y H:i" }}</p>
+                <p><strong>Planned Check-out:</strong> {{ booking.planned_check_out_datetime|date:"m/d/Y H:i" }}</p>
+
+                <hr>
+                <h6>Actual</h6>
+                <p><strong>Actual Check-in:</strong> {{ booking.check_in_datetime|date:"m/d/Y H:i" }}</p>
+                <p><strong>Actual Check-out (upon completion):</strong> {% now "m/d/Y H:i" %}</p>
+                <p><strong>Billed Hours:</strong> {{ provisional_hours }}</p>
+                <p><strong>Total Due:</strong> {{ provisional_total|intcomma }} đ</p>
+                <p><strong>Price per Hour:</strong> {{ booking.room.price_per_hour|intcomma }} đ</p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <h5 class="mt-4">Payment Method</h5>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="payment_method" value="cash" id="cash"
+                            required>
+                        <label class="form-check-label" for="cash">Cash</label>
+                    </div>
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="radio" name="payment_method" value="ewallet" id="ewallet">
+                        <label class="form-check-label" for="ewallet">E-Wallet</label>
+                    </div>
+
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-check me-1"></i>Complete Check-out & Pay
+                        </button>
+                        <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

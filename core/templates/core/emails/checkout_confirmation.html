@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .content {
+            background: #f9f9f9;
+            padding: 30px;
+            border: 1px solid #ddd;
+        }
+
+        .checkout-badge {
+            background: #10b981;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #10b981;
+            border-radius: 5px;
+        }
+
+        .info-row {
+            margin: 10px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+            display: inline-block;
+            width: 150px;
+        }
+
+        .value {
+            color: #333;
+        }
+
+        .total-box {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .total-box .amount {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .footer {
+            background: #333;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏨 {{ hotel_name }}</h1>
+        </div>
+
+        <div class="content">
+            <div class="checkout-badge">✓ Check-out Complete</div>
+
+            <h2>Thank you for staying with us, {{ customer_name }}!</h2>
+
+            <p>Your check-out has been completed successfully. We hope you enjoyed your stay!</p>
+
+            <div class="info-box">
+                <h3 style="margin-top: 0; color: #10b981;">Stay Summary</h3>
+
+                <div class="info-row">
+                    <span class="label">Booking ID:</span>
+                    <span class="value">#{{ booking.id }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Room:</span>
+                    <span class="value">{{ room_number }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Check-in:</span>
+                    <span class="value">{{ check_in_time|date:"F d, Y - h:i A" }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Check-out:</span>
+                    <span class="value">{{ check_out_time|date:"F d, Y - h:i A" }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Duration:</span>
+                    <span class="value">{{ hours }} hour{{ hours|pluralize }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Payment Method:</span>
+                    <span class="value">{{ payment_method }}</span>
+                </div>
+            </div>
+
+            <div class="total-box">
+                <div style="font-size: 16px;">Total Paid</div>
+                <div class="amount">{{ total_price|intcomma }} đ</div>
+                <div style="font-size: 14px; opacity: 0.9;">Payment received - Thank you!</div>
+            </div>
+
+            <div style="text-align: center;">
+                <p><strong>📄 Your invoice is ready!</strong></p>
+                <p>You can download your detailed invoice anytime by logging into your account.</p>
+            </div>
+
+            <p><strong>We'd love your feedback!</strong></p>
+            <p>Your opinion matters to us. Please take a moment to share your experience so we can continue to improve
+                our service.</p>
+
+            <p><strong>Come back soon!</strong></p>
+            <p>We hope to welcome you again in the future. Safe travels!</p>
+
+            <p>If you have any questions about your stay or invoice, please contact us at <a
+                    href="mailto:{{ hotel_email }}">{{ hotel_email }}</a> or call {{ hotel_phone }}.</p>
+
+            <p>Best regards,<br><strong>{{ hotel_name }} Team</strong></p>
+        </div>
+
+        <div class="footer">
+            <p>{{ hotel_address }}</p>
+            <p>Phone: {{ hotel_phone }} | Email: <a href="mailto:{{ hotel_email }}">{{ hotel_email }}</a></p>
+            <p style="margin-top: 15px; font-size: 12px; color: #999;">
+                This is an automated message. Please do not reply to this email.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

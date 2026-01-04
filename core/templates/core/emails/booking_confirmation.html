@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .content {
+            background: #f9f9f9;
+            padding: 30px;
+            border: 1px solid #ddd;
+        }
+
+        .success-badge {
+            background: #10b981;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #10b981;
+            border-radius: 5px;
+        }
+
+        .info-row {
+            margin: 10px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+            display: inline-block;
+            width: 150px;
+        }
+
+        .value {
+            color: #333;
+        }
+
+        .total-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .total-box .amount {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .footer {
+            background: #333;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏨 {{ hotel_name }}</h1>
+        </div>
+
+        <div class="content">
+            <div class="success-badge">✓ Booking Confirmed</div>
+
+            <h2>Hello {{ customer_name }},</h2>
+
+            <p>Great news! Your room reservation has been confirmed. We look forward to welcoming you!</p>
+
+            <div class="info-box">
+                <h3 style="margin-top: 0; color: #667eea;">Booking Details</h3>
+
+                <div class="info-row">
+                    <span class="label">Booking ID:</span>
+                    <span class="value">#{{ booking.id }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Room:</span>
+                    <span class="value">{{ room_number }} ({{ room_type }})</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Check-in:</span>
+                    <span class="value">{{ check_in|date:"F d, Y - h:i A" }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Check-out:</span>
+                    <span class="value">{{ check_out|date:"F d, Y - h:i A" }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Duration:</span>
+                    <span class="value">{{ hours }} hour{{ hours|pluralize }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Status:</span>
+                    <span class="value" style="color: #10b981; font-weight: bold;">Confirmed</span>
+                </div>
+            </div>
+
+            <div class="total-box">
+                <div style="font-size: 16px;">Total Amount</div>
+                <div class="amount">{{ total_price|intcomma }} đ</div>
+                <div style="font-size: 14px; opacity: 0.9;">Payment due at check-out</div>
+            </div>
+
+            <p><strong>Important Information:</strong></p>
+            <ul>
+                <li>Please arrive during check-in time</li>
+                <li>Valid ID is required at check-in</li>
+                <li>To cancel your booking, please log in to your account</li>
+                <li>For any changes, contact us at {{ hotel_phone }}</li>
+            </ul>
+
+            <p>If you have any questions, feel free to contact us at <a href="mailto:{{ hotel_email }}">{{ hotel_email
+                    }}</a> or call {{ hotel_phone }}.</p>
+
+            <p>We can't wait to host you!</p>
+
+            <p>Best regards,<br><strong>{{ hotel_name }} Team</strong></p>
+        </div>
+
+        <div class="footer">
+            <p>{{ hotel_address }}</p>
+            <p>Phone: {{ hotel_phone }} | Email: <a href="mailto:{{ hotel_email }}">{{ hotel_email }}</a></p>
+            <p style="margin-top: 15px; font-size: 12px; color: #999;">
+                This is an automated message. Please do not reply to this email.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

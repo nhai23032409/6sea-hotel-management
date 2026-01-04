@@ -1,0 +1,86 @@
+{% extends 'core/base.html' %}
+{% load humanize %}
+
+{% block title %}Invoice #{{ booking.id }}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="card">
+        <div class="card-header bg-success text-white text-center py-5">
+            <h1 class="display-5 mb-0"><i class="fas fa-file-invoice-dollar me-3"></i>Hotel Invoice</h1>
+        </div>
+        <div class="card-body p-5">
+            <div class="row mb-5">
+                <div class="col-md-6">
+                    <h4 class="fw-bold">From</h4>
+                    <p class="lead mb-1">6Sea Hotel</p>
+                    <p class="mb-1">123 Nguyen Hue Boulevard</p>
+                    <p class="mb-1">District 1, Ho Chi Minh City</p>
+                    <p>Vietnam</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h4 class="fw-bold">Invoice Details</h4>
+                    <p class="lead mb-1">Date: {% now "m/d/Y" %}</p>
+                    <p class="lead mb-0">Invoice: #{{ booking.id }}</p>
+                </div>
+            </div>
+
+            <hr class="border-2">
+
+            <h4 class="fw-bold mb-4">Bill To</h4>
+            <p class="lead">{{ booking.customer.full_name }}<br>
+                Phone: {{ booking.customer.phone }}<br>
+                {% if booking.customer.email %}Email: {{ booking.customer.email }}<br>{% endif %}
+                {% if booking.customer.id_card %}ID/Passport: {{ booking.customer.id_card }}{% endif %}</p>
+
+            <hr class="border-2">
+
+            <h4 class="fw-bold mb-4">Booking Details</h4>
+            <div class="table-responsive">
+                <table class="table table-borderless">
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold">Room</td>
+                            <td>{{ booking.room.number }} ({{ booking.room.type }})</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Actual Check-in</td>
+                            <td>{{ booking.check_in_datetime|date:"m/d/Y H:i" }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Actual Check-out</td>
+                            <td>{{ booking.check_out_datetime|date:"m/d/Y H:i" }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Billed Hours</td>
+                            <td>{{ booking.hours }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Rate per Hour</td>
+                            <td>{{ booking.room.price_per_hour|intcomma }} đ</td>
+                        </tr>
+                        <tr class="border-top border-3">
+                            <td class="fw-bold fs-5">Total Amount</td>
+                            <td class="fs-5">{{ booking.total_price|intcomma }} đ</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Payment Method</td>
+                            <td>{{ booking.get_payment_method_display|default:"Not recorded" }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-center my-5">
+                <h3 class="text-success">Thank you for your stay!</h3>
+                <a href="{% url 'pdf_invoice' booking.id %}" class="btn btn-danger btn-lg px-5 mt-3">
+                    <i class="fas fa-file-pdf fa-lg me-2"></i>Download PDF Invoice
+                </a>
+            </div>
+        </div>
+        <div class="card-footer bg-light text-center py-4">
+            <a href="{% url 'home' %}" class="btn btn-primary btn-lg px-5">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
